@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu primer OVI — un conversor de Celsius a Fahrenheit en Solder</title>
+<meta name="description" content="De cero a un programa funcionando en Solder en unos diez minutos: un control, un indicador, dos funciones, dos constantes y tres cables. Sin hardware y sin licencia.">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://anlaco.com/es/primer-ovi.html">
+<link rel="alternate" hreflang="es" href="https://anlaco.com/es/primer-ovi.html">
+<link rel="alternate" hreflang="en" href="https://anlaco.com/en/first-ovi.html">
+<meta property="og:title" content="Tu primer OVI — un conversor de Celsius a Fahrenheit en Solder">
+<meta property="og:description" content="Un control, un indicador, dos funciones y tres cables. Tu primer programa en Solder, en diez minutos.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://anlaco.com/es/primer-ovi.html">
+</head>
+<body>
+
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/es/" aria-label="ANLACO — inicio">
+      <svg class="mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2.4" y="2.4" width="27.2" height="27.2" rx="7.5" class="mark-frame"/>
+        <path d="M8 21.5 L12.5 21.5 L12.5 11.5 L19 11.5 L19 17 L24 17" class="mark-trace"/>
+      </svg>
+      <span class="wordmark">ANLACO</span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="/es/#thesis">Por qué</a>
+      <a href="/es/#solder">Solder</a>
+      <a href="/es/#learn">Aprende</a>
+      <a href="/es/#status">Estado</a>
+      <a class="nav-lang" href="/en/first-ovi.html" hreflang="en" lang="en" data-lang="en" title="Read this guide in English">EN</a>
+      <a class="nav-cta" href="https://github.com/anlaco/solder/releases">Descargar&nbsp;↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ─────────────────────────────── PORTADA ─────────────────────────────── -->
+<section class="section">
+  <div class="wrap">
+    <p class="kicker">Tu primer OVI</p>
+    <h2>Un conversor de Celsius a Fahrenheit, en unos diez minutos.</h2>
+    <p class="intro">
+      Un OVI es un programa de Solder: un Front Panel, que es lo que ve quien lo
+      usa, y un Block Diagram, que es lo que hace. Al terminar esta página
+      habrás hecho uno con un control, un indicador, dos funciones, dos
+      constantes y tres cables, lo habrás ejecutado y lo habrás guardado. Sin
+      hardware y sin licencia.
+    </p>
+
+    <p class="hook">
+      <strong>La idea que tienes que llevarte.</strong> En un diagrama no hay un
+      orden de líneas: cada bloque se ejecuta en cuanto le llegan todos sus
+      datos. Los cables no son decoración; son el programa.
+    </p>
+
+    <h3>Qué necesitas</h3>
+    <ul class="facts">
+      <li>Solder 0.15.3 o posterior, en Windows o Linux. Lo tienes en la <a href="/es/#solder">sección de descarga</a>.</li>
+      <li>Nada más: ni tarjeta de adquisición ni instrumento.</li>
+    </ul>
+
+    <p class="fineprint">
+      Esta guía se hizo paso a paso en Solder 0.15.3 sobre Linux, y las
+      capturas son de esa sesión. Los menús de Solder están en inglés, con los
+      mismos nombres que en LabVIEW, así que aquí se citan tal cual aparecen.
+    </p>
+  </div>
+</section>
+
+<!-- ───────────────────────────── EL PANEL ─────────────────────────────── -->
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">Lo que ve el usuario</p>
+    <h2>El Front Panel</h2>
+
+    <div class="steps steps-linear">
+
+      <article class="step">
+        <p class="step-n">01</p>
+        <h3>Un OVI nuevo</h3>
+        <p>
+          Abre Solder. Verás una ventana de bienvenida con proyectos y archivos
+          recientes. Pulsa <strong>Ctrl+N</strong> (File ▸ New OVI): se abre
+          <em>Untitled 1</em> mostrando su Front Panel, un lienzo punteado
+          vacío. Los botones <strong>FP</strong> y <strong>BD</strong> de la
+          izquierda cambian entre el panel y el diagrama.
+        </p>
+      </article>
+
+      <article class="step">
+        <p class="step-n">02</p>
+        <h3>Un control para la entrada</h3>
+        <p>
+          Haz <strong>clic derecho</strong> en el panel: aparece la paleta
+          <strong>Controls</strong>. Pasa el ratón por el primer icono de
+          Modern, el del termómetro, y se abre <strong>Numeric</strong>. Elige
+          el primero, <strong>Numeric Control</strong>, y haz clic en el panel
+          donde quieras soltarlo.
+        </p>
+        <figure class="shot">
+          <img src="/img/primer-ovi/paleta-numeric.webp" width="475" height="425" loading="lazy"
+               alt="Paleta Controls de Solder con la subpaleta Numeric abierta y Numeric Control como primera opción.">
+        </figure>
+        <p>
+          La etiqueta del control, <em>Numeric</em>, queda seleccionada para
+          escribir encima. Escribe <code>Celsius</code> y haz clic fuera para
+          confirmarla.
+        </p>
+      </article>
+
+      <article class="step">
+        <p class="step-n">03</p>
+        <h3>Un indicador para la salida</h3>
+        <p>
+          Repite lo mismo eligiendo el segundo de la fila,
+          <strong>Numeric Indicator</strong>, y llámalo
+          <code>Fahrenheit</code>. Un control es algo que el usuario escribe; un
+          indicador es algo que el programa enseña, por eso aparece en gris y
+          sin flechas.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────── EL DIAGRAMA ────────────────────────────── -->
+<section class="section">
+  <div class="wrap">
+    <p class="kicker">Lo que hace</p>
+    <h2>El Block Diagram</h2>
+
+    <div class="steps steps-linear">
+
+      <article class="step">
+        <p class="step-n">04</p>
+        <h3>Pasa al diagrama</h3>
+        <p>
+          Pulsa <strong>Ctrl+E</strong>. En el Block Diagram ya están
+          <em>Celsius</em> y <em>Fahrenheit</em>: cada objeto del panel tiene su
+          terminal en el diagrama. Celsius tiene la salida a la derecha (de él
+          salen datos) y Fahrenheit la entrada a la izquierda (a él llegan).
+          Arrastra Fahrenheit hacia la derecha para dejar sitio en medio.
+        </p>
+        <p class="fineprint">
+          Ctrl+E alterna entre el panel y el diagrama desde cualquiera de los
+          dos.
+        </p>
+      </article>
+
+      <article class="step">
+        <p class="step-n">05</p>
+        <h3>Dos funciones: multiplicar y sumar</h3>
+        <p>
+          La fórmula es °F = °C × 1,8 + 32. Haz <strong>clic derecho</strong> en
+          el diagrama: ahora la paleta es <strong>Functions</strong>. En
+          Programming, pasa por el icono <strong>Numeric</strong>, el cuarto de
+          la primera fila, elige <strong>Multiply</strong> (×) y haz clic para
+          colocarlo. Haz lo mismo con <strong>Add</strong> (+) a su derecha.
+        </p>
+        <figure class="shot">
+          <img src="/img/primer-ovi/paleta-functions.webp" width="510" height="465" loading="lazy"
+               alt="Paleta Functions de Solder con la subpaleta Numeric abierta: Add, Subtract, Multiply, Divide y el resto de funciones numéricas.">
+        </figure>
+      </article>
+
+      <article class="step">
+        <p class="step-n">06</p>
+        <h3>Las constantes, desde el propio terminal</h3>
+        <p>
+          Haz clic derecho justo en la <strong>entrada de abajo</strong> de
+          Multiply; el terminal se llama <code>y</code>. En el menú, elige
+          <strong>Create ▸ Constant</strong>: aparece una constante ya cableada
+          con su valor seleccionado. Escribe <code>1.8</code> y pulsa
+          <strong>Enter</strong>.
+        </p>
+        <figure class="shot">
+          <img src="/img/primer-ovi/create-constant.webp" width="375" height="295" loading="lazy"
+               alt="Menú contextual del terminal y de Multiply con Create desplegado: Constant, Control, Indicator, All Controls and Indicators y All Constants.">
+        </figure>
+        <p>
+          Repite en la entrada de abajo de Add con <code>32</code>.
+        </p>
+        <p class="fineprint">
+          Se acepta tanto el punto como la coma decimal.
+        </p>
+      </article>
+
+      <article class="step">
+        <p class="step-n">07</p>
+        <h3>Tres cables</h3>
+        <p>
+          Un cable se hace <strong>arrastrando</strong> de un terminal a otro.
+          Arrastra desde la salida de <em>Celsius</em> hasta la entrada de
+          arriba de Multiply; desde la salida de Multiply, a la de arriba de
+          Add; y desde la salida de Add, hasta <em>Fahrenheit</em>.
+        </p>
+        <figure class="shot">
+          <img src="/img/primer-ovi/diagrama.webp" width="800" height="90" loading="lazy"
+               alt="El diagrama terminado: Celsius cableado a Multiply con la constante 1.8, Multiply a Add con la constante 32, y Add a Fahrenheit.">
+        </figure>
+        <p>
+          Los cables son naranjas porque llevan números con decimales. Si la
+          flecha de Run de la barra de herramientas está entera, el programa no
+          tiene errores; si sale rota, algo falta por cablear.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────── EJECUTAR ─────────────────────────────── -->
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">El momento de la verdad</p>
+    <h2>Ejecútalo y guárdalo</h2>
+
+    <div class="steps steps-linear">
+
+      <article class="step">
+        <p class="step-n">08</p>
+        <h3>Run</h3>
+        <p>
+          Vuelve al panel con <strong>Ctrl+E</strong>. Haz doble clic en el
+          valor de Celsius, escribe <code>100</code> y pulsa Enter. Después
+          pulsa <strong>Ctrl+R</strong> o la flecha de <strong>Run</strong>,
+          arriba a la izquierda. Fahrenheit enseña <strong>212</strong>.
+        </p>
+        <figure class="shot">
+          <img src="/img/primer-ovi/panel-run.webp" width="720" height="274" loading="lazy"
+               alt="El Front Panel tras ejecutar: Celsius vale 100 y Fahrenheit enseña 212.">
+        </figure>
+        <p>
+          Al pulsar Run, Solder compila el diagrama a WebAssembly y lo ejecuta.
+          Prueba otros valores: 0 da 32, y 37 da 98,6.
+        </p>
+      </article>
+
+      <article class="step">
+        <p class="step-n">09</p>
+        <h3>Guárdalo</h3>
+        <p>
+          Pulsa <strong>Ctrl+S</strong> y guárdalo como
+          <code>celsius-a-fahrenheit.ovi</code>. Ábrelo con un editor de texto:
+          es un archivo legible. Esta es la parte que describe la lógica, tal
+          como la escribió Solder en esta sesión:
+        </p>
+<pre class="cmd">"wires": [
+  { "from": "num-const_1.result", "to": "mul_1.b" },
+  { "from": "num-const_2.result", "to": "add_1.b" },
+  { "from": "control_1.result",   "to": "mul_1.a" },
+  { "from": "mul_1.result",       "to": "add_1.a" },
+  { "from": "add_1.result",       "to": "indicator_1.value" }
+]</pre>
+        <p>
+          Cada cable es una línea. Eso significa que un cambio en tu programa se
+          ve en un diff, se revisa y se guarda en tu control de versiones, como
+          cualquier otro código. Y que el archivo es tuyo.
+        </p>
+        <p class="fineprint">
+          Fragmento abreviado; el archivo también guarda las posiciones de cada
+          objeto en el panel y el diagrama.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────── DESPUÉS ────────────────────────────── -->
+<section class="section">
+  <div class="wrap">
+    <p class="kicker">A partir de aquí</p>
+    <h2>Lo siguiente</h2>
+    <ul class="facts">
+      <li>
+        <strong>Los ejemplos del repositorio.</strong>
+        <a href="https://github.com/anlaco/solder/tree/main/examples">Temperature Monitor, Instrument Protocol y Oven Controller</a>
+        son programas típicos de adquisición y control, con bucles, máquinas de
+        estados, SubOVIs y gráficas.
+      </li>
+      <li>
+        <strong>Depurar.</strong> Highlight Execution enseña los datos
+        recorriendo los cables; con probes y breakpoints puedes pararte donde
+        quieras.
+      </li>
+      <li>
+        <strong>Hardware.</strong> El complemento DAQ añade tarjetas de
+        adquisición al diagrama. Lo tienes en la
+        <a href="/es/#solder">sección de descarga</a>.
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band band-end">
+  <div class="wrap center">
+    <h2>Un control, dos funciones, tres cables.</h2>
+    <p class="intro center">
+      Todo programa de Solder, por grande que sea, está hecho de lo mismo que
+      acabas de usar.
+    </p>
+    <p class="cta cta-center">
+      <a class="btn btn-solid" href="https://github.com/anlaco/solder">Solder en GitHub&nbsp;↗</a>
+      <a class="btn btn-line" href="/es/#learn">Más guías</a>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <svg class="mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2.4" y="2.4" width="27.2" height="27.2" rx="7.5" class="mark-frame"/>
+        <path d="M8 21.5 L12.5 21.5 L12.5 11.5 L19 11.5 L19 17 L24 17" class="mark-trace"/>
+      </svg>
+      <span class="wordmark">ANLACO</span>
+      <p>Software independiente para bancos de prueba, hecho en abierto.</p>
+    </div>
+    <nav class="footer-links" aria-label="Pie de página">
+      <a href="https://github.com/anlaco/solder">Solder</a>
+      <a href="https://github.com/anlaco">GitHub</a>
+      <a href="mailto:anlaco@proton.me">Contacto</a>
+      <a href="/en/first-ovi.html" hreflang="en" lang="en" data-lang="en">English</a>
+    </nav>
+  </div>
+  <div class="wrap footer-note">
+    <p>Sin rastreadores ni analítica. El único JavaScript recuerda tu idioma.</p>
+    <p>LabVIEW y NI-DAQmx son marcas de National Instruments Corporation. ANLACO no está afiliada a National Instruments ni cuenta con su respaldo.</p>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+</body>
+</html>

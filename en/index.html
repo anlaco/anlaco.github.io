@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANLACO — Free graphical programming for test benches</title>
+<meta name="description" content="Solder is a free, open-source dataflow visual programming language that works like LabVIEW and compiles to WebAssembly. ANLACO builds open software for instrumentation and control.">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://anlaco.com/en/">
+<link rel="alternate" hreflang="es" href="https://anlaco.com/es/">
+<link rel="alternate" hreflang="en" href="https://anlaco.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://anlaco.com/">
+<meta property="og:title" content="ANLACO — Free graphical programming for test benches">
+<meta property="og:description" content="Solder: free dataflow visual programming that works like LabVIEW and compiles to WebAssembly. For instrumentation and control.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:url" content="https://anlaco.com/en/">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/en/" aria-label="ANLACO — home">
+      <svg class="mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2.4" y="2.4" width="27.2" height="27.2" rx="7.5" class="mark-frame"/>
+        <path d="M8 21.5 L12.5 21.5 L12.5 11.5 L19 11.5 L19 17 L24 17" class="mark-trace"/>
+      </svg>
+      <span class="wordmark">ANLACO</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#thesis">Why</a>
+      <div class="nav-drop">
+        <input type="checkbox" id="products-toggle" class="nav-drop-toggle" aria-label="Products menu">
+        <label for="products-toggle" class="nav-drop-summary">Products</label>
+        <div class="nav-drop-panel">
+          <a class="nav-drop-item" href="#solder">
+            <span class="nav-drop-name">Solder</span>
+            <span class="nav-drop-desc">Dataflow visual programming</span>
+          </a>
+          <a class="nav-drop-item" href="/anvil/">
+            <span class="nav-drop-name">Anvil</span>
+            <span class="nav-drop-desc">Experimental · test sequencer</span>
+          </a>
+          <a class="nav-drop-item" href="https://github.com/anlaco/Crucible">
+            <span class="nav-drop-name">Crucible</span>
+            <span class="nav-drop-desc">Experimental · simulated bench</span>
+          </a>
+        </div>
+      </div>
+      <a href="#learn">Learn</a>
+      <a href="#status">Status</a>
+      <a class="nav-lang" href="/es/" hreflang="es" lang="es" data-lang="es" title="Leer esta página en español">ES</a>
+      <a class="nav-cta" href="https://github.com/anlaco">GitHub&nbsp;↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ─────────────────────────── HERO ─────────────────────────── -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Independent · Open source · Instrumentation and control</p>
+      <h1>Free graphical programming for <em>test benches</em>.</h1>
+      <p class="lead">
+        <strong>Solder</strong> is a dataflow visual programming language. If
+        you come from LabVIEW, you already know how to use it: Front Panel,
+        Block Diagram, palettes and wires, and the program runs as its data
+        arrives. It is free, the code is open, and your programs are saved in
+        an open format that belongs to you.
+      </p>
+      <p class="hook">
+        <strong>Every diagram is compiled to WebAssembly.</strong> A program
+        compiled that way can only touch what its host lets it touch: the
+        isolation comes from the format itself, not from an option someone had
+        to remember to switch on.
+      </p>
+      <div class="cta">
+        <a class="btn btn-solid" href="#solder">Download Solder</a>
+        <a class="btn btn-line" href="/en/first-ovi.html">Your first OVI</a>
+      </div>
+    </div>
+
+    <figure class="shot">
+      <a href="/img/solder-oven-diagram.webp"><img src="/img/solder-oven-diagram.webp" width="1010" height="644"
+           alt="Block Diagram of Oven Controller in Solder: a state machine with a While Loop, shift registers and a Case structure showing the Heat state, which raises the temperature by 1.5 degrees per iteration until it reaches the setpoint."></a>
+      <figcaption>A real Solder 0.15.3 screenshot: <a href="https://github.com/anlaco/solder/tree/main/examples/oven-controller">Oven Controller</a>, one of the examples in the repository, with its blocks rearranged for the picture.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ─────────────────────────── THESIS ─────────────────────────── -->
+<section class="band" id="thesis">
+  <div class="wrap narrow">
+    <p class="kicker">Why we are building this</p>
+    <h2>A test bench is one of the last places in software where the tooling is still sold per seat.</h2>
+    <p>
+      It ships as a closed binary, it refuses to run without the instrument
+      plugged in, and it holds the one asset that genuinely outlives the
+      product being qualified: your programs and your sequences. Engineers
+      write test procedures that survive three generations of a product, and
+      then lose them to a licence renewal or a discontinued driver.
+    </p>
+    <p>
+      The ingredients for a different answer already exist; they just have not
+      been assembled. Programs saved in an <strong>open</strong> format.
+      Sequences described as <strong>data</strong> instead of code.
+      Instruments described as <strong>behaviour</strong> instead of drivers.
+      And isolation that arrives with a written specification instead of a
+      vendor's promise.
+    </p>
+    <blockquote>
+      You should be able to write, run and review a test before the bench
+      exists.
+    </blockquote>
+  </div>
+</section>
+
+<!-- ─────────────────────────── STACK ─────────────────────────── -->
+<section class="section" id="stack">
+  <div class="wrap">
+    <p class="kicker">The stack</p>
+    <h2>From the program to the sequence, with no per-seat licence.</h2>
+    <p class="intro">
+      Each piece does one thing and talks to the next through a protocol, never
+      through a direct call. That is what makes a step replaceable, a language
+      a free choice, and a simulated instrument indistinguishable from a real
+      one.
+    </p>
+    <p class="intro">
+      What you can use today is <strong>Solder</strong> and its DAQ add-on.
+      <strong>Anvil</strong> and <strong>Crucible</strong> are experiments: the
+      direction we are heading in, not something we recommend using yet.
+    </p>
+
+    <ol class="roles">
+      <li><span class="num">01 · Solder</span><h3>You write the program.</h3>
+        <p>Block diagrams and wires, compiled to WebAssembly.</p></li>
+      <li><span class="num">02 · DAQ</span><h3>You talk to the hardware.</h3>
+        <p>Acquisition cards from the diagram, as a Solder add-on.</p></li>
+      <li><span class="num">03 · Anvil · experimental</span><h3>You sequence the tests.</h3>
+        <p>Sequences with limits, retries and reports.</p></li>
+      <li><span class="num">04 · Crucible · experimental</span><h3>You simulate the bench.</h3>
+        <p>Instruments that speak their real protocol without existing.</p></li>
+    </ol>
+
+    <article class="card card-feature" id="solder">
+      <div class="feature-main">
+        <header class="card-head">
+          <h3>Solder</h3>
+          <span class="chip chip-wip"><span class="dl-version">v0.15.3-beta</span> · Windows and Linux</span>
+        </header>
+        <p class="card-role">Visual programming language</p>
+        <p>
+          You place blocks on a canvas, wire them together, and
+          <strong>Run</strong> compiles the diagram to
+          <strong>WebAssembly</strong> and executes it by dataflow. It works
+          the way LabVIEW does: Front Panel and Block Diagram, the Functions and
+          Controls palettes, structures, SubOVIs and debugging tools. What you
+          already know is useful from day one.
+        </p>
+        <p class="feature-note">
+          Beta, and saying so: it does not do everything LabVIEW does yet. What
+          it does is meant to be reliable, and what is missing shows greyed out
+          in the palettes and says why.
+        </p>
+        <figure class="shot">
+          <a href="/img/solder-oven-panel.webp"><img src="/img/solder-oven-panel.webp" width="600" height="354" loading="lazy"
+               alt="Front Panel of Oven Controller after a run: setpoint 60, the fan on, the state Done and the temperature chart rising from 20 to 60 degrees, holding and falling."></a>
+          <figcaption>The same example's Front Panel after Run: the oven heats up to the setpoint, holds it and cools down.</figcaption>
+        </figure>
+        <div class="sub">
+          <h4>The road to 1.0</h4>
+          <p>
+            <strong>Solder 1.0 will ship when it can open your VIs.</strong> The
+            vi2ovi converter, which turns LabVIEW programs into Solder
+            programs, is being built in parallel, and the <code>.ovi</code>
+            format does not freeze into a standard until vi2ovi converts real
+            VIs without losing information. Until then the format can still
+            change, although files saved by one beta keep opening in the next.
+          </p>
+        </div>
+      </div>
+      <div class="feature-side dl" id="solder-dl"
+           data-label-windows="Download for Windows"
+           data-label-linux="Download for Linux"
+           data-label-default="Download Solder"
+           data-hint-windows="not signed yet: SmartScreen may warn, choose More info ▸ Run anyway"
+           data-hint-mac="no macOS build yet — Windows and Linux only"
+           data-hint-mobile="desktop app for Windows and Linux">
+        <ul class="facts">
+          <li>Front Panel and Block Diagram, with the Functions and Controls palettes</li>
+          <li>While and For Loops (shift registers, auto-indexing), Case and Sequence structures</li>
+          <li>SubOVIs with connector pane, reentrancy and state between calls</li>
+          <li>Waveform Chart, Waveform Graph and XY Graph</li>
+          <li>Highlight Execution, probes, breakpoints and the Error List</li>
+          <li>Installers for Windows, Debian/Ubuntu and AppImage</li>
+        </ul>
+        <div class="cta">
+          <a class="btn btn-solid dl-main" href="https://github.com/anlaco/solder/releases">Download Solder</a>
+          <a class="btn btn-line" href="https://github.com/anlaco/solder">Repository ↗</a>
+        </div>
+        <p class="dl-meta"><span class="dl-version">v0.15.3-beta</span><span class="dl-hint"></span></p>
+        <ul class="dl-list">
+          <li data-os="windows" data-asset="win-x64\.exe$"><a href="https://github.com/anlaco/solder/releases/download/v0.15.3-beta/Solder-0.15.3-beta-win-x64.exe">Windows</a> <span>.exe · 82 MB</span></li>
+          <li data-os="linux" data-asset="linux-amd64\.deb$"><a href="https://github.com/anlaco/solder/releases/download/v0.15.3-beta/Solder-0.15.3-beta-linux-amd64.deb">Debian / Ubuntu</a> <span>.deb · 88 MB</span></li>
+          <li data-os="linux" data-pick data-asset="\.AppImage$"><a href="https://github.com/anlaco/solder/releases/download/v0.15.3-beta/Solder-0.15.3-beta-linux-x86_64.AppImage">Any Linux</a> <span>.AppImage · 113 MB</span></li>
+          <li><a href="https://github.com/anlaco/solder/releases">All releases ↗</a></li>
+        </ul>
+        <div class="sub">
+          <h4>DAQ add-on <span class="chip chip-wip">beta</span></h4>
+          <p>
+            Acquisition cards from the diagram: analog input and output, digital
+            lines and starting on a digital edge. It runs on NI-DAQmx, behind an
+            API designed to take other vendors. Unzip it into Solder's add-ons
+            folder.
+          </p>
+          <ul class="dl-list">
+            <li data-asset="^Solder-DAQ-.*-windows-x64\.zip$" data-nosize><a href="https://github.com/anlaco/solder/releases/download/v0.15.3-beta/Solder-DAQ-0.15.3-beta-windows-x64.zip">DAQ for Windows</a> <span>.zip</span></li>
+            <li data-asset="^Solder-DAQ-.*-linux-x64\.zip$" data-nosize><a href="https://github.com/anlaco/solder/releases/download/v0.15.3-beta/Solder-DAQ-0.15.3-beta-linux-x64.zip">DAQ for Linux</a> <span>.zip</span></li>
+          </ul>
+        </div>
+        <p class="card-foot"><span class="lic">AGPL-3.0-only</span>
+          <a href="https://github.com/anlaco/solder/blob/main/CHANGELOG.md">Changelog ↗</a></p>
+      </div>
+    </article>
+
+    <p class="kicker cards-kicker">What comes next</p>
+    <div class="cards">
+
+      <article class="card">
+        <header class="card-head">
+          <h3>vi2ovi</h3>
+          <span class="chip chip-wip">in development</span>
+        </header>
+        <p class="card-role">From LabVIEW to Solder</p>
+        <p>
+          Converts LabVIEW programs (<code>.vi</code>) into Solder programs
+          (<code>.ovi</code>), so that changing tools does not mean rewriting
+          years of work. A team builds it in parallel to Solder, and it is the
+          condition for Solder 1.0.
+        </p>
+        <p class="card-foot"><span class="lic">No public repository yet</span></p>
+      </article>
+
+      <article class="card">
+        <header class="card-head">
+          <h3>Anvil</h3>
+          <span class="chip chip-plan">experimental</span>
+        </header>
+        <p class="card-role">Test sequencer</p>
+        <p>
+          A sequencer where the sequence is data, not code: the engine walks it
+          without knowing what each step does, and calls every step by name. It
+          works, but it is an experiment: its interface can still change and we
+          do not recommend it for a production bench.
+        </p>
+        <p class="card-foot"><span class="lic">AGPL-3.0-or-later</span>
+          <a href="https://github.com/anlaco/anvil">Repository ↗</a></p>
+      </article>
+
+      <article class="card">
+        <header class="card-head">
+          <h3>Crucible</h3>
+          <span class="chip chip-plan">experimental</span>
+        </header>
+        <p class="card-role">The digital twin of the bench</p>
+        <p>
+          Describing how an instrument <strong>behaves</strong> — its state, its
+          commands, its measurement model — and having a program serve it over
+          its real protocol, so you can test without owning it. It is an
+          experiment: the format is still open to change.
+        </p>
+        <p class="card-foot"><span class="lic">Apache-2.0</span>
+          <a href="https://github.com/anlaco/Crucible">Repository ↗</a></p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── LEARN ─────────────────────────── -->
+<section class="band" id="learn">
+  <div class="wrap narrow">
+    <p class="kicker">Learn</p>
+    <h2>Test and instrumentation, from the first step.</h2>
+    <p>
+      Most of what is written about SCPI, VISA, GPIB or how a test bench is put
+      together assumes you already have the lab in front of you. Our guides
+      do not: each one comes with an example you can run on your laptop against
+      a simulated instrument. They are written in Spanish first, where almost
+      nothing of the kind exists, and translated into English after.
+    </p>
+    <ul class="guides">
+      <li>
+<a href="/en/first-ovi.html">Your first OVI: a Celsius to Fahrenheit converter
+          <span class="g-desc">One control, one indicator, two functions and three wires in Solder, with no hardware.</span></a>
+        <span class="chip chip-live">available</span>
+      </li>
+      <li>
+        <span class="g-title">What SCPI is, and how you talk to an instrument</span>
+        <span class="chip chip-plan">in preparation</span>
+      </li>
+      <li>
+        <span class="g-title">VISA: what it is and what it is for</span>
+        <span class="chip chip-plan">in preparation</span>
+      </li>
+      <li>
+        <span class="g-title">GPIB, USB or LAN: choosing the connection</span>
+        <span class="chip chip-plan">in preparation</span>
+      </li>
+      <li>
+        <span class="g-title">How a test bench is designed</span>
+        <span class="chip chip-plan">in preparation</span>
+      </li>
+    </ul>
+    <p class="fineprint">
+      A guide may appear in Spanish before its English version does.
+    </p>
+  </div>
+</section>
+
+<!-- ─────────────────────────── PRINCIPLES ─────────────────────────── -->
+<section class="section" id="principles">
+  <div class="wrap">
+    <p class="kicker">Principles</p>
+    <h2>Four decisions we do not intend to revisit.</h2>
+
+    <ol class="principles">
+      <li>
+        <span class="num">01</span>
+        <h3>Your programs are yours.</h3>
+        <p>
+          A Solder program is a file in an open format and an Anvil sequence is
+          a YAML file. Both read in a diff, live in your version control, and
+          keep opening even if you stop using us.
+        </p>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <h3>Simulate before you buy.</h3>
+        <p>
+          A described instrument speaks exactly the same protocol as a real one.
+          Development, continuous integration and code review stop queuing for
+          time on a rack that costs more than the team.
+        </p>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <h3>A failure stays in its box.</h3>
+        <p>
+          Anvil's engine runs in WebAssembly, and so do steps compiled to it and
+          Solder's diagrams. Isolation becomes a property of the instruction set
+          rather than a policy someone remembered to configure. Steps in Python
+          or C# run in their own process, on the other side of a wire —
+          isolated from the engine, not sandboxed by it.
+        </p>
+      </li>
+      <li>
+        <span class="num">04</span>
+        <h3>Open, with a boundary that means something.</h3>
+        <p>
+          What you <em>use</em> is copyleft. What you <em>link</em> is
+          permissive. One sentence, and every licensing question about this
+          stack answers itself.
+        </p>
+      </li>
+    </ol>
+
+    <div class="lic-grid">
+      <div class="lic-card lic-strong">
+        <h3>AGPL-3.0</h3>
+        <p class="lic-what">Solder and Anvil</p>
+        <p>
+          They get <em>used</em>, not linked. Copyleft stops anyone closing
+          them and reselling them.
+        </p>
+      </div>
+      <div class="lic-card">
+        <h3>Apache-2.0</h3>
+        <p class="lic-what">Crucible, wasi-grpc, the WIT interfaces</p>
+        <p>
+          These get <em>linked</em> into other people's code. We want them
+          adopted as a reference, including by companies that will never
+          contribute a line back. That is the trade, and it is deliberate.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── STATUS ─────────────────────────── -->
+<section class="band" id="status">
+  <div class="wrap narrow">
+    <p class="kicker">Where we actually are</p>
+    <h2>Early, and saying so.</h2>
+    <p>
+      Most of this is young. We would rather you know that from the homepage
+      than discover it after an afternoon of integration work.
+    </p>
+    <dl class="status-list">
+      <dt><span class="chip chip-wip">beta</span> Solder <span class="dl-version">v0.15.3-beta</span></dt>
+      <dd>
+        The editor, the core types (integers, floats, booleans, strings,
+        arrays, clusters, the error cluster), the main function palettes, the
+        loop and case structures, SubOVIs, graphs and the debugging tools all
+        work, and run as compiled WebAssembly. It is not all of LabVIEW yet:
+        what is still missing shows greyed out in the palettes and says why.
+        The installers are not signed yet, so Windows SmartScreen will warn
+        before the first run.
+      </dd>
+
+      <dt><span class="chip chip-wip">beta</span> DAQ add-on</dt>
+      <dd>
+        Its first stage is closed: analog input and output, reading and writing
+        digital lines, and starting a task on a digital edge, tested on
+        simulated devices. It runs on NI-DAQmx underneath; the API is not tied
+        to it, but there is no second vendor yet.
+      </dd>
+
+      <dt><span class="chip chip-wip">in development</span> vi2ovi</dt>
+      <dd>
+        The converter from LabVIEW VIs to Solder OVIs is moving in parallel and
+        is not public yet. Solder 1.0, and with it the freezing of the
+        <code>.ovi</code> format, waits until it converts real VIs without
+        losing information.
+      </dd>
+
+      <dt><span class="chip chip-plan">experimental</span> Anvil</dt>
+      <dd>
+        A sequencer that works: the engine as a single binary for Linux and
+        Windows, and steps in Rust, Python or C#. It is an experiment: its public
+        interface can still change and we do not recommend it for a production
+        bench.
+      </dd>
+
+      <dt><span class="chip chip-plan">experimental</span> Crucible</dt>
+      <dd>
+        The reference runtime loads a profile and serves a SCPI instrument over
+        TCP. It is an experiment: the format is still open to change.
+      </dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ─────────────────────────── CONTACT ─────────────────────────── -->
+<section class="section" id="contact">
+  <div class="wrap narrow center">
+    <p class="kicker">Get involved</p>
+    <h2>We are looking for benches to be wrong about.</h2>
+    <p>
+      The fastest way to make this stack real is to point it at a bench we did
+      not imagine. If you run test equipment and any of the above sounds like
+      your problem, we want to hear about it — especially the parts where our
+      assumptions break.
+    </p>
+    <div class="cta cta-center">
+      <a class="btn btn-solid" href="mailto:anlaco@proton.me">Get in touch</a>
+      <a class="btn btn-line" href="https://github.com/anlaco">Follow the work</a>
+    </div>
+    <p class="fineprint">
+      The Crucible format is still open for comment. Now is the cheap moment to
+      change it.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <svg class="mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2.4" y="2.4" width="27.2" height="27.2" rx="7.5" class="mark-frame"/>
+        <path d="M8 21.5 L12.5 21.5 L12.5 11.5 L19 11.5 L19 17 L24 17" class="mark-trace"/>
+      </svg>
+      <span class="wordmark">ANLACO</span>
+      <p>Independent test-bench software, built in the open.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://github.com/anlaco/solder">Solder</a>
+      <a href="https://github.com/anlaco">GitHub</a>
+      <a href="mailto:anlaco@proton.me">Contact</a>
+      <a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap footer-note">
+    <p>No trackers. No analytics. The only JavaScript picks the Solder installer for your system and remembers your language.</p>
+    <p>LabVIEW and NI-DAQmx are trademarks of National Instruments Corporation. ANLACO is not affiliated with or endorsed by National Instruments.</p>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+</body>
+</html>

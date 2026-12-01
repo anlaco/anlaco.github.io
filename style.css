@@ -1,5 +1,5 @@
-/* ANLACO — static site. No build, no framework; the only JavaScript is the
-   small, optional Solder download-button script in index.html.
+/* ANLACO — static site. No build, no framework; the only JavaScript is
+   site.js (optional: Solder's download button and the remembered language).
    Brand: paper + ink, amber-phosphor accent (the colour of a bench
    instrument's display), a step-signal mark, generous measure. */
 
@@ -120,12 +120,12 @@ a:focus-visible, .btn:focus-visible {
   to   { box-shadow: var(--shadow); }
 }
 .nav nav a { position: relative; }
-.nav nav a:not(.nav-cta)::after {
+.nav nav a:not(.nav-cta):not(.nav-lang)::after {
   content: ""; position: absolute; left: 0; right: 100%; bottom: -.3rem;
   height: 2px; background: var(--accent);
   transition: right .2s ease;
 }
-.nav nav a:not(.nav-cta):hover::after { right: 0; }
+.nav nav a:not(.nav-cta):not(.nav-lang):hover::after { right: 0; }
 .nav-inner {
   max-width: var(--wrap); margin: 0 auto; padding: .85rem 1.5rem;
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
@@ -138,8 +138,16 @@ a:focus-visible, .btn:focus-visible {
 }
 .nav nav a:hover { color: var(--ink); }
 .nav-cta { color: var(--accent) !important; font-weight: 600 !important; }
+/* Language switch: always visible, phone included. */
+.nav nav a.nav-lang {
+  font-family: var(--mono); font-size: .74rem; font-weight: 600;
+  letter-spacing: .06em; color: var(--ink-2);
+  border: 1px solid var(--line); border-radius: 5px; padding: .18rem .45rem;
+}
+.nav nav a.nav-lang:hover { color: var(--accent); border-color: var(--accent); }
 @media (max-width: 780px) {
-  .nav nav a:not(.nav-cta) { display: none; }
+  .nav nav { gap: 1rem; }
+  .nav nav a:not(.nav-cta):not(.nav-lang) { display: none; }
   .nav-drop { display: none; }
 }
 
@@ -638,3 +646,62 @@ blockquote {
 .dl-list a:hover { color: var(--accent-hi); text-decoration: underline; }
 .dl-list span { color: var(--ink-3); font-family: var(--mono); font-size: .74rem; }
 .dl-list li.dl-mine { display: none; }
+
+/* ── Solder screenshots ─────────────────────────────────────────
+   Real captures of the app, never drawings. */
+.shot { margin: 0; min-width: 0; }
+.shot img {
+  display: block; width: 100%; height: auto; background: #fff;
+  border: 1px solid var(--line); border-radius: 11px; box-shadow: var(--shadow);
+}
+.shot figcaption { margin-top: .7rem; font-size: .84rem; color: var(--ink-3); text-align: center; }
+.card-feature .shot { margin-top: 1.3rem; }
+.hero-grid > .shot { animation: rise-in .7s cubic-bezier(.2,.7,.2,1) .3s both; }
+
+/* ── The four roles of the stack ────────────────────────────────── */
+.roles {
+  list-style: none; display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1.3rem; margin-bottom: 3rem;
+}
+@media (max-width: 900px) { .roles { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .roles { grid-template-columns: 1fr; } }
+.roles li { border-top: 2px solid var(--accent); padding-top: .9rem; }
+.roles .num { display: block; font-family: var(--mono); font-size: .74rem; font-weight: 700; color: var(--accent); letter-spacing: .08em; }
+.roles h3 { font-size: 1.1rem; margin: .35rem 0 .3rem; }
+.roles p { font-size: .9rem; }
+
+/* ── Solder card: the add-on and the road to 1.0 ───────────────── */
+.sub {
+  margin-top: 1.3rem; padding: 1rem 1.1rem; border-radius: 9px;
+  background: var(--bg-alt); border: 1px solid var(--line-soft);
+}
+.sub h4 { font-size: .95rem; margin-bottom: .35rem; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.card-feature .sub p { font-size: .88rem; color: var(--ink-2); }
+.sub .dl-list { margin: .6rem 0 0; }
+
+.chip-plan { color: var(--ink-3); background: var(--bg-alt); border: 1px solid var(--line); }
+
+/* ── Guides ─────────────────────────────────────────────────────── */
+.guides { list-style: none; margin-top: 2.2rem; border-top: 1px solid var(--line); }
+.guides li {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 1rem; padding: .95rem 0; border-bottom: 1px solid var(--line);
+}
+.guides a, .guides .g-title { font-weight: 600; color: var(--ink); text-decoration: none; }
+.guides a:hover { color: var(--accent); }
+.guides .g-desc { display: block; font-size: .86rem; color: var(--ink-3); font-weight: 400; margin-top: .15rem; }
+@media (max-width: 560px) { .guides li { flex-direction: column; gap: .4rem; } }
+
+.footer-note p + p { margin-top: .5rem; }
+
+/* ── Language chooser (root page, shown only without JavaScript) ── */
+.chooser { min-height: 70vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+.chooser .cta { justify-content: center; margin-top: 1.6rem; }
+.shot > a { display: block; border-radius: 11px; }
+.shot > a:hover img { border-color: var(--accent); }
+
+/* Small screenshots inside a guide step keep their own size. */
+.step .shot { margin: 1.2rem 0 .4rem; }
+.step .shot img { width: auto; max-width: 100%; }
+.cards-kicker { margin-top: 3.2rem; }
+.intro + .intro { margin-top: -1.4rem; }

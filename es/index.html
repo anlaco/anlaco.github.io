@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANLACO — Programación gráfica libre para bancos de prueba</title>
+<meta name="description" content="Solder es un lenguaje de programación visual por flujo de datos, libre y gratis, que se maneja como LabVIEW y compila a WebAssembly. ANLACO hace software abierto para instrumentación y control.">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://anlaco.com/es/">
+<link rel="alternate" hreflang="es" href="https://anlaco.com/es/">
+<link rel="alternate" hreflang="en" href="https://anlaco.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://anlaco.com/">
+<meta property="og:title" content="ANLACO — Programación gráfica libre para bancos de prueba">
+<meta property="og:description" content="Solder: programación visual por flujo de datos, libre, que se maneja como LabVIEW y compila a WebAssembly. Para instrumentación y control.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://anlaco.com/es/">
+</head>
+<body>
+
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/es/" aria-label="ANLACO — inicio">
+      <svg class="mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2.4" y="2.4" width="27.2" height="27.2" rx="7.5" class="mark-frame"/>
+        <path d="M8 21.5 L12.5 21.5 L12.5 11.5 L19 11.5 L19 17 L24 17" class="mark-trace"/>
+      </svg>
+      <span class="wordmark">ANLACO</span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#thesis">Por qué</a>
+      <div class="nav-drop">
+        <input type="checkbox" id="products-toggle" class="nav-drop-toggle" aria-label="Menú de productos">
+        <label for="products-toggle" class="nav-drop-summary">Productos</label>
+        <div class="nav-drop-panel">
+          <a class="nav-drop-item" href="#solder">
+            <span class="nav-drop-name">Solder</span>
+            <span class="nav-drop-desc">Programación visual por flujo de datos</span>
+          </a>
+          <a class="nav-drop-item" href="/anvil/">
+            <span class="nav-drop-name">Anvil</span>
+            <span class="nav-drop-desc">Experimental · secuenciador de test</span>
+          </a>
+          <a class="nav-drop-item" href="https://github.com/anlaco/Crucible">
+            <span class="nav-drop-name">Crucible</span>
+            <span class="nav-drop-desc">Experimental · banco simulado</span>
+          </a>
+        </div>
+      </div>
+      <a href="#learn">Aprende</a>
+      <a href="#status">Estado</a>
+      <a class="nav-lang" href="/en/" hreflang="en" lang="en" data-lang="en" title="Read this page in English">EN</a>
+      <a class="nav-cta" href="https://github.com/anlaco">GitHub&nbsp;↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ─────────────────────────── PORTADA ─────────────────────────── -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Independiente · Código abierto · Instrumentación y control</p>
+      <h1>Programación gráfica libre para <em>bancos de prueba</em>.</h1>
+      <p class="lead">
+        <strong>Solder</strong> es un lenguaje de programación visual por flujo
+        de datos. Si vienes de LabVIEW, ya sabes usarlo: Front Panel, Block
+        Diagram, paletas y cables, y el programa avanza según le llegan los
+        datos. Es gratis, el código es abierto y tus programas se guardan en un
+        formato abierto que es tuyo.
+      </p>
+      <p class="hook">
+        <strong>Cada diagrama se compila a WebAssembly.</strong> Un programa
+        compilado así solo puede tocar lo que el entorno le deja tocar: el
+        aislamiento viene del propio formato, no de una opción que alguien tuvo
+        que acordarse de activar.
+      </p>
+      <div class="cta">
+        <a class="btn btn-solid" href="#solder">Descargar Solder</a>
+        <a class="btn btn-line" href="/es/primer-ovi.html">Tu primer OVI</a>
+      </div>
+    </div>
+
+    <figure class="shot">
+      <a href="/img/solder-oven-diagram.webp"><img src="/img/solder-oven-diagram.webp" width="1010" height="644"
+           alt="Block Diagram de Oven Controller en Solder: una máquina de estados con un bucle While, shift registers y una estructura Case mostrando el estado Heat, que sube la temperatura 1,5 grados por vuelta hasta llegar a la consigna."></a>
+      <figcaption>Captura real de Solder 0.15.3: <a href="https://github.com/anlaco/solder/tree/main/examples/oven-controller">Oven Controller</a>, uno de los ejemplos del repositorio, con los bloques recolocados para la foto.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ─────────────────────────── POR QUÉ ─────────────────────────── -->
+<section class="band" id="thesis">
+  <div class="wrap narrow">
+    <p class="kicker">Por qué hacemos esto</p>
+    <h2>El banco de pruebas es de los últimos sitios donde el software se sigue vendiendo por puesto.</h2>
+    <p>
+      Se entrega como un binario cerrado, no arranca sin el instrumento
+      conectado y se queda con lo único que de verdad sobrevive al producto que
+      se prueba: tus programas y tus secuencias. Hay ingenieros que escriben
+      procedimientos de test que duran tres generaciones de producto y los
+      pierden por una renovación de licencia o un driver descatalogado.
+    </p>
+    <p>
+      Las piezas para otra respuesta ya existen; falta montarlas. Programas
+      guardados en un formato <strong>abierto</strong>. Secuencias descritas
+      como <strong>datos</strong>, no como código. Instrumentos descritos por
+      su <strong>comportamiento</strong>, no por su driver. Y un aislamiento que
+      llega con una especificación escrita, no con la promesa de un fabricante.
+    </p>
+    <blockquote>
+      Deberías poder escribir, ejecutar y revisar una prueba antes de que exista
+      el banco.
+    </blockquote>
+  </div>
+</section>
+
+<!-- ─────────────────────────── STACK ─────────────────────────── -->
+<section class="section" id="stack">
+  <div class="wrap">
+    <p class="kicker">El stack</p>
+    <h2>Del programa a la secuencia, sin pagar por puesto.</h2>
+    <p class="intro">
+      Cada pieza hace una cosa y habla con la siguiente a través de un
+      protocolo, nunca con una llamada directa. Por eso un paso se puede
+      sustituir, el lenguaje se elige libremente y un instrumento simulado no se
+      distingue de uno real.
+    </p>
+    <p class="intro">
+      Hoy puedes usar <strong>Solder</strong> y su complemento DAQ.
+      <strong>Anvil</strong> y <strong>Crucible</strong> son experimentos: la
+      dirección a la que vamos, no algo que recomendemos usar todavía.
+    </p>
+
+    <ol class="roles">
+      <li><span class="num">01 · Solder</span><h3>Escribes el programa.</h3>
+        <p>Diagramas de bloques y cables, compilados a WebAssembly.</p></li>
+      <li><span class="num">02 · DAQ</span><h3>Hablas con el hardware.</h3>
+        <p>Tarjetas de adquisición desde el diagrama, como complemento de Solder.</p></li>
+      <li><span class="num">03 · Anvil · experimental</span><h3>Ordenas las pruebas.</h3>
+        <p>Secuencias con límites, reintentos e informes.</p></li>
+      <li><span class="num">04 · Crucible · experimental</span><h3>Simulas el banco.</h3>
+        <p>Instrumentos que hablan su protocolo real sin existir.</p></li>
+    </ol>
+
+    <article class="card card-feature" id="solder">
+      <div class="feature-main">
+        <header class="card-head">
+          <h3>Solder</h3>
+          <span class="chip chip-wip"><span class="dl-version">v0.15.3-beta</span> · Windows y Linux</span>
+        </header>
+        <p class="card-role">Lenguaje de programación visual</p>
+        <p>
+          Colocas bloques en un lienzo, los unes con cables y, al pulsar
+          <strong>Run</strong>, el diagrama se compila a
+          <strong>WebAssembly</strong> y se ejecuta por flujo de datos. Se
+          trabaja como en LabVIEW: Front Panel y Block Diagram, las paletas
+          Functions y Controls, estructuras, SubOVIs y herramientas de
+          depuración. Lo que ya sabes te sirve desde el primer día.
+        </p>
+        <p class="feature-note">
+          Beta, y lo decimos: todavía no hace todo lo que hace LabVIEW. Lo que
+          hace está pensado para ser fiable, y lo que falta aparece en gris en
+          las paletas explicando por qué.
+        </p>
+        <figure class="shot">
+          <a href="/img/solder-oven-panel.webp"><img src="/img/solder-oven-panel.webp" width="600" height="354" loading="lazy"
+               alt="Front Panel de Oven Controller tras ejecutarlo: consigna 60, el ventilador encendido, el estado Done y la gráfica de temperatura subiendo de 20 a 60 grados, manteniéndose y bajando."></a>
+          <figcaption>El Front Panel del mismo ejemplo tras pulsar Run: el horno calienta hasta la consigna, la mantiene y se enfría.</figcaption>
+        </figure>
+        <div class="sub">
+          <h4>Camino a la 1.0</h4>
+          <p>
+            <strong>Solder 1.0 llegará cuando pueda abrir tus VIs.</strong> El
+            conversor vi2ovi, que pasa programas de LabVIEW a Solder, se
+            desarrolla en paralelo, y el formato <code>.ovi</code> no se congela
+            como estándar hasta que vi2ovi convierta VIs reales sin perder
+            información. Hasta entonces el formato todavía puede cambiar, aunque
+            los archivos de una beta siguen abriéndose en las siguientes.
+          </p>
+        </div>
+      </div>
+      <div class="feature-side dl" id="solder-dl"
+           data-label-windows="Descargar para Windows"
+           data-label-linux="Descargar para Linux"
+           data-label-default="Descargar Solder"
+           data-hint-windows="sin firmar todavía: si SmartScreen avisa, elige Más información ▸ Ejecutar de todas formas"
+           data-hint-mac="aún no hay versión para macOS, solo Windows y Linux"
+           data-hint-mobile="aplicación de escritorio para Windows y Linux">
+        <ul class="facts">
+          <li>Front Panel y Block Diagram, con las paletas Functions y Controls</li>
+          <li>Bucles While y For (shift registers, auto-indexing), estructuras Case y Sequence</li>
+          <li>SubOVIs con connector pane, reentrada y estado entre llamadas</li>
+          <li>Waveform Chart, Waveform Graph y XY Graph</li>
+          <li>Highlight Execution, probes, breakpoints y Error List</li>
+          <li>Instaladores para Windows, Debian/Ubuntu y AppImage</li>
+        </ul>
+        <div class="cta">
+          <a class="btn btn-solid dl-main" href="https://github.com/anlaco/solder/releases">Descargar Solder</a>
+          <a class="btn btn-line" href="https://github.com/anlaco/solder">Repositorio ↗</a>
+        </div>
+        <p class="dl-meta"><span class="dl-version">v0.15.3-beta</span><span class="dl-hint"></span></p>
+        <ul class="dl-list">
+          <li data-os="windows" data-asset="win-x64\.exe$"><a href="https://github.com/anlaco/solder/releases/download/v0.15.3-beta/Solder-0.15.3-beta-win-x64.exe">Windows</a> <span>.exe · 82 MB</span></li>
+          <li data-os="linux" data-asset="linux-amd64\.deb$"><a href="https://github.com/anlaco/solder/releases/download/v0.15.3-beta/Solder-0.15.3-beta-linux-amd64.deb">Debian / Ubuntu</a> <span>.deb · 88 MB</span></li>
+          <li data-os="linux" data-pick data-asset="\.AppImage$"><a href="https://github.com/anlaco/solder/releases/download/v0.15.3-beta/Solder-0.15.3-beta-linux-x86_64.AppImage">Cualquier Linux</a> <span>.AppImage · 113 MB</span></li>
+          <li><a href="https://github.com/anlaco/solder/releases">Todas las versiones ↗</a></li>
+        </ul>
+        <div class="sub">
+          <h4>Complemento DAQ <span class="chip chip-wip">beta</span></h4>
+          <p>
+            Tarjetas de adquisición desde el diagrama: entrada y salida
+            analógica, líneas digitales y arranque por flanco digital. Funciona
+            sobre NI-DAQmx, con una API pensada para admitir otros fabricantes.
+            Se descomprime en la carpeta de complementos de Solder.
+          </p>
+          <ul class="dl-list">
+            <li data-asset="^Solder-DAQ-.*-windows-x64\.zip$" data-nosize><a href="https://github.com/anlaco/solder/releases/download/v0.15.3-beta/Solder-DAQ-0.15.3-beta-windows-x64.zip">DAQ para Windows</a> <span>.zip</span></li>
+            <li data-asset="^Solder-DAQ-.*-linux-x64\.zip$" data-nosize><a href="https://github.com/anlaco/solder/releases/download/v0.15.3-beta/Solder-DAQ-0.15.3-beta-linux-x64.zip">DAQ para Linux</a> <span>.zip</span></li>
+          </ul>
+        </div>
+        <p class="card-foot"><span class="lic">AGPL-3.0-only</span>
+          <a href="https://github.com/anlaco/solder/blob/main/CHANGELOG.md">Novedades (en inglés) ↗</a></p>
+      </div>
+    </article>
+
+    <p class="kicker cards-kicker">Lo que viene</p>
+    <div class="cards">
+
+      <article class="card">
+        <header class="card-head">
+          <h3>vi2ovi</h3>
+          <span class="chip chip-wip">en desarrollo</span>
+        </header>
+        <p class="card-role">De LabVIEW a Solder</p>
+        <p>
+          Convierte programas de LabVIEW (<code>.vi</code>) en programas de
+          Solder (<code>.ovi</code>), para que cambiar de herramienta no
+          signifique reescribir años de trabajo. Lo desarrolla un equipo en
+          paralelo a Solder, y es la condición para Solder 1.0.
+        </p>
+        <p class="card-foot"><span class="lic">Sin repositorio público todavía</span></p>
+      </article>
+
+      <article class="card">
+        <header class="card-head">
+          <h3>Anvil</h3>
+          <span class="chip chip-plan">experimental</span>
+        </header>
+        <p class="card-role">Secuenciador de test</p>
+        <p>
+          Un secuenciador donde la secuencia es un dato, no código: el motor la
+          recorre sin saber qué hace cada paso y llama a cada uno por su nombre.
+          Funciona, pero es un experimento: su interfaz todavía puede cambiar y
+          no lo recomendamos para un banco en producción.
+        </p>
+        <p class="card-foot"><span class="lic">AGPL-3.0-or-later</span>
+          <a href="https://github.com/anlaco/anvil">Repositorio ↗</a></p>
+      </article>
+
+      <article class="card">
+        <header class="card-head">
+          <h3>Crucible</h3>
+          <span class="chip chip-plan">experimental</span>
+        </header>
+        <p class="card-role">El gemelo digital del banco</p>
+        <p>
+          Describir cómo se <strong>comporta</strong> un instrumento —su estado,
+          sus comandos, su modelo de medida— y que un programa lo sirva hablando
+          su protocolo real, para probar sin tenerlo. Es un experimento: el
+          formato todavía está abierto a cambios.
+        </p>
+        <p class="card-foot"><span class="lic">Apache-2.0</span>
+          <a href="https://github.com/anlaco/Crucible">Repositorio ↗</a></p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── APRENDE ─────────────────────────── -->
+<section class="band" id="learn">
+  <div class="wrap narrow">
+    <p class="kicker">Aprende</p>
+    <h2>Test e instrumentación, explicado en español.</h2>
+    <p>
+      Casi todo lo que hay sobre SCPI, VISA, GPIB o cómo se monta un banco de
+      pruebas está en inglés y da por hecho que tienes el laboratorio delante.
+      Queremos que ANLACO sea un buen sitio para empezar: guías en español, cada
+      una con un ejemplo que puedes ejecutar en tu portátil contra un
+      instrumento simulado.
+    </p>
+    <ul class="guides">
+      <li>
+<a href="/es/primer-ovi.html">Tu primer OVI: un conversor de Celsius a Fahrenheit
+          <span class="g-desc">Un control, un indicador, dos funciones y tres cables en Solder, sin hardware.</span></a>
+        <span class="chip chip-live">disponible</span>
+      </li>
+      <li>
+        <span class="g-title">Qué es SCPI y cómo se habla con un instrumento</span>
+        <span class="chip chip-plan">en preparación</span>
+      </li>
+      <li>
+        <span class="g-title">VISA: qué es y para qué sirve</span>
+        <span class="chip chip-plan">en preparación</span>
+      </li>
+      <li>
+        <span class="g-title">GPIB, USB o LAN: cómo elegir la conexión</span>
+        <span class="chip chip-plan">en preparación</span>
+      </li>
+      <li>
+        <span class="g-title">Cómo se diseña un banco de pruebas</span>
+        <span class="chip chip-plan">en preparación</span>
+      </li>
+    </ul>
+    <p class="fineprint">
+      Las guías se escriben primero en español y después se traducen al inglés.
+    </p>
+  </div>
+</section>
+
+<!-- ─────────────────────────── PRINCIPIOS ─────────────────────────── -->
+<section class="section" id="principles">
+  <div class="wrap">
+    <p class="kicker">Principios</p>
+    <h2>Cuatro decisiones que no pensamos revisar.</h2>
+
+    <ol class="principles">
+      <li>
+        <span class="num">01</span>
+        <h3>Tus programas son tuyos.</h3>
+        <p>
+          Un programa de Solder es un archivo en un formato abierto y una
+          secuencia de Anvil es un YAML. Los dos se leen en un diff, se guardan
+          en tu control de versiones y siguen abriéndose aunque dejes de
+          usarnos.
+        </p>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <h3>Simula antes de comprar.</h3>
+        <p>
+          Un instrumento descrito habla exactamente el mismo protocolo que uno
+          real. El desarrollo, la integración continua y la revisión de código
+          dejan de hacer cola para un rack que cuesta más que el equipo.
+        </p>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <h3>Un fallo se queda en su caja.</h3>
+        <p>
+          El motor de Anvil corre en WebAssembly, igual que los pasos compilados
+          a él y los diagramas de Solder. El aislamiento es una propiedad del
+          formato de instrucciones, no una política que alguien tuvo que
+          acordarse de configurar. Los pasos en Python o C# corren en su propio
+          proceso, al otro lado de un cable: aislados del motor, pero no dentro
+          de su sandbox.
+        </p>
+      </li>
+      <li>
+        <span class="num">04</span>
+        <h3>Abierto, con una frontera que significa algo.</h3>
+        <p>
+          Lo que <em>usas</em> es copyleft. Lo que <em>enlazas</em> es
+          permisivo. Una frase, y cada duda de licencias sobre este stack se
+          responde sola.
+        </p>
+      </li>
+    </ol>
+
+    <div class="lic-grid">
+      <div class="lic-card lic-strong">
+        <h3>AGPL-3.0</h3>
+        <p class="lic-what">Solder y Anvil</p>
+        <p>
+          Se <em>usan</em>, no se enlazan. El copyleft impide que alguien los
+          cierre y los revenda.
+        </p>
+      </div>
+      <div class="lic-card">
+        <h3>Apache-2.0</h3>
+        <p class="lic-what">Crucible, wasi-grpc, las interfaces WIT</p>
+        <p>
+          Estos se <em>enlazan</em> dentro del código de otros. Queremos que se
+          adopten como referencia, también por empresas que nunca devolverán
+          una línea. Es el trato, y es deliberado.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── ESTADO ─────────────────────────── -->
+<section class="band" id="status">
+  <div class="wrap narrow">
+    <p class="kicker">Dónde estamos de verdad</p>
+    <h2>Pronto, y lo decimos.</h2>
+    <p>
+      Casi todo esto es joven. Preferimos que lo sepas por la portada antes que
+      descubrirlo tras una tarde de integración.
+    </p>
+    <dl class="status-list">
+      <dt><span class="chip chip-wip">beta</span> Solder <span class="dl-version">v0.15.3-beta</span></dt>
+      <dd>
+        Funcionan el editor, los tipos básicos (enteros, reales, booleanos,
+        cadenas, arrays, clusters, el error cluster), las paletas principales,
+        los bucles y las estructuras Case, los SubOVIs, las gráficas y las
+        herramientas de depuración, y todo se ejecuta como WebAssembly
+        compilado. Todavía no es todo LabVIEW: lo que falta aparece en gris en
+        las paletas y dice por qué. Los instaladores aún no están firmados, así
+        que Windows SmartScreen avisará antes de la primera ejecución.
+      </dd>
+
+      <dt><span class="chip chip-wip">beta</span> Complemento DAQ</dt>
+      <dd>
+        Ha cerrado su primera etapa: entrada y salida analógica, lectura y
+        escritura de líneas digitales y arranque de tareas por flanco digital,
+        probado sobre dispositivos simulados. Por debajo usa NI-DAQmx; la API
+        no está atada a él, pero todavía no hay un segundo fabricante.
+      </dd>
+
+      <dt><span class="chip chip-wip">en desarrollo</span> vi2ovi</dt>
+      <dd>
+        El conversor de VIs de LabVIEW a OVIs de Solder avanza en paralelo y aún
+        no es público. Solder 1.0, y con ella la congelación del formato
+        <code>.ovi</code>, espera a que convierta VIs reales sin perder
+        información.
+      </dd>
+
+      <dt><span class="chip chip-plan">experimental</span> Anvil</dt>
+      <dd>
+        Funciona un secuenciador: el motor como un único binario para Linux y
+        Windows, y pasos en Rust, Python o C#. Es un experimento: su interfaz
+        pública todavía puede cambiar y no lo recomendamos para un banco en
+        producción.
+      </dd>
+
+      <dt><span class="chip chip-plan">experimental</span> Crucible</dt>
+      <dd>
+        El runtime de referencia carga un perfil y sirve un instrumento SCPI por
+        TCP. Es un experimento: el formato todavía está abierto a cambios.
+      </dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ─────────────────────────── CONTACTO ─────────────────────────── -->
+<section class="section" id="contact">
+  <div class="wrap narrow center">
+    <p class="kicker">Participa</p>
+    <h2>Buscamos bancos en los que equivocarnos.</h2>
+    <p>
+      La forma más rápida de hacer real este stack es apuntarlo a un banco que
+      no imaginamos. Si trabajas con equipos de test y algo de lo anterior te
+      suena a tu problema, queremos saberlo, sobre todo dónde fallan nuestras
+      suposiciones.
+    </p>
+    <div class="cta cta-center">
+      <a class="btn btn-solid" href="mailto:anlaco@proton.me">Escríbenos</a>
+      <a class="btn btn-line" href="https://github.com/anlaco">Sigue el trabajo</a>
+    </div>
+    <p class="fineprint">
+      El formato de Crucible sigue abierto a comentarios. Ahora es el momento
+      barato de cambiarlo.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <svg class="mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2.4" y="2.4" width="27.2" height="27.2" rx="7.5" class="mark-frame"/>
+        <path d="M8 21.5 L12.5 21.5 L12.5 11.5 L19 11.5 L19 17 L24 17" class="mark-trace"/>
+      </svg>
+      <span class="wordmark">ANLACO</span>
+      <p>Software independiente para bancos de prueba, hecho en abierto.</p>
+    </div>
+    <nav class="footer-links" aria-label="Pie de página">
+      <a href="https://github.com/anlaco/solder">Solder</a>
+      <a href="https://github.com/anlaco">GitHub</a>
+      <a href="mailto:anlaco@proton.me">Contacto</a>
+      <a href="/en/" hreflang="en" lang="en" data-lang="en">English</a>
+    </nav>
+  </div>
+  <div class="wrap footer-note">
+    <p>Sin rastreadores ni analítica. El único JavaScript elige el instalador de Solder para tu sistema y recuerda tu idioma.</p>
+    <p>LabVIEW y NI-DAQmx son marcas de National Instruments Corporation. ANLACO no está afiliada a National Instruments ni cuenta con su respaldo.</p>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+</body>
+</html>

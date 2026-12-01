@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first OVI — a Celsius to Fahrenheit converter in Solder</title>
+<meta name="description" content="From nothing to a working Solder program in about ten minutes: one control, one indicator, two functions, two constants and three wires. No hardware, no licence.">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://anlaco.com/en/first-ovi.html">
+<link rel="alternate" hreflang="es" href="https://anlaco.com/es/primer-ovi.html">
+<link rel="alternate" hreflang="en" href="https://anlaco.com/en/first-ovi.html">
+<meta property="og:title" content="Your first OVI — a Celsius to Fahrenheit converter in Solder">
+<meta property="og:description" content="One control, one indicator, two functions and three wires. Your first Solder program, in ten minutes.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://anlaco.com/en/first-ovi.html">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/en/" aria-label="ANLACO — home">
+      <svg class="mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2.4" y="2.4" width="27.2" height="27.2" rx="7.5" class="mark-frame"/>
+        <path d="M8 21.5 L12.5 21.5 L12.5 11.5 L19 11.5 L19 17 L24 17" class="mark-trace"/>
+      </svg>
+      <span class="wordmark">ANLACO</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/en/#thesis">Why</a>
+      <a href="/en/#solder">Solder</a>
+      <a href="/en/#learn">Learn</a>
+      <a href="/en/#status">Status</a>
+      <a class="nav-lang" href="/es/primer-ovi.html" hreflang="es" lang="es" data-lang="es" title="Leer esta guía en español">ES</a>
+      <a class="nav-cta" href="https://github.com/anlaco/solder/releases">Download&nbsp;↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ─────────────────────────────── PORTADA ─────────────────────────────── -->
+<section class="section">
+  <div class="wrap">
+    <p class="kicker">Your first OVI</p>
+    <h2>A Celsius to Fahrenheit converter, in about ten minutes.</h2>
+    <p class="intro">
+      An OVI is a Solder program: a Front Panel, which is what its user sees,
+      and a Block Diagram, which is what it does. By the end of this page you
+      will have made one with a control, an indicator, two functions, two
+      constants and three wires, run it and saved it. No hardware, no
+      licence.
+    </p>
+
+    <p class="hook">
+      <strong>The one idea to carry through it.</strong> A diagram has no order
+      of lines: each block runs as soon as all its data has arrived. The wires
+      are not decoration; they are the program.
+    </p>
+
+    <h3>What you need</h3>
+    <ul class="facts">
+      <li>Solder 0.15.3 or later, on Windows or Linux, from the <a href="/en/#solder">download section</a>.</li>
+      <li>Nothing else: no acquisition card, no instrument.</li>
+    </ul>
+
+    <p class="fineprint">
+      This guide was walked step by step in Solder 0.15.3 on Linux, and the
+      screenshots come from that session.
+    </p>
+  </div>
+</section>
+
+<!-- ───────────────────────────── EL PANEL ─────────────────────────────── -->
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">What the user sees</p>
+    <h2>The Front Panel</h2>
+
+    <div class="steps steps-linear">
+
+      <article class="step">
+        <p class="step-n">01</p>
+        <h3>A new OVI</h3>
+        <p>
+          Open Solder. You get a welcome window with projects and recent files.
+          Press <strong>Ctrl+N</strong> (File ▸ New OVI): <em>Untitled 1</em>
+          opens on its Front Panel, an empty dotted canvas. The
+          <strong>FP</strong> and <strong>BD</strong> buttons on the left switch
+          between the panel and the diagram.
+        </p>
+      </article>
+
+      <article class="step">
+        <p class="step-n">02</p>
+        <h3>A control for the input</h3>
+        <p>
+          <strong>Right-click</strong> the panel: the <strong>Controls</strong>
+          palette appears. Hover the first icon under Modern, the thermometer,
+          and <strong>Numeric</strong> opens. Pick the first one,
+          <strong>Numeric Control</strong>, and click the panel where you want
+          to drop it.
+        </p>
+        <figure class="shot">
+          <img src="/img/primer-ovi/paleta-numeric.webp" width="475" height="425" loading="lazy"
+               alt="Solder's Controls palette with the Numeric subpalette open and Numeric Control as its first item.">
+        </figure>
+        <p>
+          The control's label, <em>Numeric</em>, is left selected for you to
+          type over. Type <code>Celsius</code> and click elsewhere to confirm
+          it.
+        </p>
+      </article>
+
+      <article class="step">
+        <p class="step-n">03</p>
+        <h3>An indicator for the output</h3>
+        <p>
+          Do the same with the second item of the row, <strong>Numeric
+          Indicator</strong>, and call it <code>Fahrenheit</code>. A control is
+          something the user types into; an indicator is something the program
+          shows, which is why it is grey and has no arrows.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────── EL DIAGRAMA ────────────────────────────── -->
+<section class="section">
+  <div class="wrap">
+    <p class="kicker">What it does</p>
+    <h2>The Block Diagram</h2>
+
+    <div class="steps steps-linear">
+
+      <article class="step">
+        <p class="step-n">04</p>
+        <h3>Go to the diagram</h3>
+        <p>
+          Press <strong>Ctrl+E</strong>. <em>Celsius</em> and
+          <em>Fahrenheit</em> are already on the Block Diagram: every object on
+          the panel has its terminal here. Celsius has its output on the right
+          (data comes out of it) and Fahrenheit its input on the left (data goes
+          into it). Drag Fahrenheit to the right to make room in between.
+        </p>
+        <p class="fineprint">
+          Ctrl+E switches between the panel and the diagram, from either one.
+        </p>
+      </article>
+
+      <article class="step">
+        <p class="step-n">05</p>
+        <h3>Two functions: multiply and add</h3>
+        <p>
+          The formula is °F = °C × 1.8 + 32. <strong>Right-click</strong> the
+          diagram: this time the palette is <strong>Functions</strong>. Under
+          Programming, hover the <strong>Numeric</strong> icon, the fourth of
+          the first row, pick <strong>Multiply</strong> (×) and click to place
+          it. Do the same with <strong>Add</strong> (+) to its right.
+        </p>
+        <figure class="shot">
+          <img src="/img/primer-ovi/paleta-functions.webp" width="510" height="465" loading="lazy"
+               alt="Solder's Functions palette with the Numeric subpalette open: Add, Subtract, Multiply, Divide and the other numeric functions.">
+        </figure>
+      </article>
+
+      <article class="step">
+        <p class="step-n">06</p>
+        <h3>The constants, from the terminal itself</h3>
+        <p>
+          Right-click right on Multiply's <strong>lower input</strong>; the
+          terminal is called <code>y</code>. From the menu, choose
+          <strong>Create ▸ Constant</strong>: a constant appears, already wired,
+          with its value selected. Type <code>1.8</code> and press
+          <strong>Enter</strong>.
+        </p>
+        <figure class="shot">
+          <img src="/img/primer-ovi/create-constant.webp" width="375" height="295" loading="lazy"
+               alt="The shortcut menu of Multiply's y terminal with Create open: Constant, Control, Indicator, All Controls and Indicators and All Constants.">
+        </figure>
+        <p>
+          Do the same on Add's lower input with <code>32</code>.
+        </p>
+        <p class="fineprint">
+          Both a decimal point and a decimal comma are accepted.
+        </p>
+      </article>
+
+      <article class="step">
+        <p class="step-n">07</p>
+        <h3>Three wires</h3>
+        <p>
+          A wire is made by <strong>dragging</strong> from one terminal to
+          another. Drag from <em>Celsius</em>'s output to Multiply's upper
+          input; from Multiply's output to Add's upper input; and from Add's
+          output to <em>Fahrenheit</em>.
+        </p>
+        <figure class="shot">
+          <img src="/img/primer-ovi/diagrama.webp" width="800" height="90" loading="lazy"
+               alt="The finished diagram: Celsius wired to Multiply with the constant 1.8, Multiply to Add with the constant 32, and Add to Fahrenheit.">
+        </figure>
+        <p>
+          The wires are orange because they carry floating-point numbers. If
+          the Run arrow in the toolbar is whole, the program has no errors; if
+          it is broken, something is still unwired.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────── EJECUTAR ─────────────────────────────── -->
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">The moment of truth</p>
+    <h2>Run it and save it</h2>
+
+    <div class="steps steps-linear">
+
+      <article class="step">
+        <p class="step-n">08</p>
+        <h3>Run</h3>
+        <p>
+          Go back to the panel with <strong>Ctrl+E</strong>. Double-click
+          Celsius's value, type <code>100</code> and press Enter. Then press
+          <strong>Ctrl+R</strong>, or the <strong>Run</strong> arrow at the top
+          left. Fahrenheit shows <strong>212</strong>.
+        </p>
+        <figure class="shot">
+          <img src="/img/primer-ovi/panel-run.webp" width="720" height="274" loading="lazy"
+               alt="The Front Panel after a run: Celsius is 100 and Fahrenheit shows 212.">
+        </figure>
+        <p>
+          When you press Run, Solder compiles the diagram to WebAssembly and
+          runs it. Try other values: 0 gives 32, and 37 gives 98.6.
+        </p>
+      </article>
+
+      <article class="step">
+        <p class="step-n">09</p>
+        <h3>Save it</h3>
+        <p>
+          Press <strong>Ctrl+S</strong> and save it as
+          <code>celsius-to-fahrenheit.ovi</code>. Open it in a text editor: it
+          is a readable file. This is the part that describes the logic, as
+          Solder wrote it in that session:
+        </p>
+<pre class="cmd">"wires": [
+  { "from": "num-const_1.result", "to": "mul_1.b" },
+  { "from": "num-const_2.result", "to": "add_1.b" },
+  { "from": "control_1.result",   "to": "mul_1.a" },
+  { "from": "mul_1.result",       "to": "add_1.a" },
+  { "from": "add_1.result",       "to": "indicator_1.value" }
+]</pre>
+        <p>
+          Every wire is one line. That means a change to your program shows in a
+          diff, gets reviewed and lives in your version control like any other
+          code. And that the file is yours.
+        </p>
+        <p class="fineprint">
+          An abridged excerpt; the file also keeps where every object sits on
+          the panel and the diagram.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────── DESPUÉS ────────────────────────────── -->
+<section class="section">
+  <div class="wrap">
+    <p class="kicker">From here</p>
+    <h2>What comes next</h2>
+    <ul class="facts">
+      <li>
+        <strong>The examples in the repository.</strong>
+        <a href="https://github.com/anlaco/solder/tree/main/examples">Temperature Monitor, Instrument Protocol y Oven Controller</a>
+        are typical acquisition and control programs, with loops, state
+        machines, SubOVIs and charts.
+      </li>
+      <li>
+        <strong>Debugging.</strong> Highlight Execution shows the data
+        travelling along the wires; probes and breakpoints stop wherever you
+        want.
+      </li>
+      <li>
+        <strong>Hardware.</strong> The DAQ add-on brings acquisition cards to
+        the diagram. It is in the <a href="/en/#solder">download section</a>.
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band band-end">
+  <div class="wrap center">
+    <h2>One control, two functions, three wires.</h2>
+    <p class="intro center">
+      Every Solder program, however large, is made of what you have just
+      used.
+    </p>
+    <p class="cta cta-center">
+      <a class="btn btn-solid" href="https://github.com/anlaco/solder">Solder on GitHub&nbsp;↗</a>
+      <a class="btn btn-line" href="/en/#learn">More guides</a>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <svg class="mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2.4" y="2.4" width="27.2" height="27.2" rx="7.5" class="mark-frame"/>
+        <path d="M8 21.5 L12.5 21.5 L12.5 11.5 L19 11.5 L19 17 L24 17" class="mark-trace"/>
+      </svg>
+      <span class="wordmark">ANLACO</span>
+      <p>Independent test-bench software, built in the open.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://github.com/anlaco/solder">Solder</a>
+      <a href="https://github.com/anlaco">GitHub</a>
+      <a href="mailto:anlaco@proton.me">Contact</a>
+      <a href="/es/primer-ovi.html" hreflang="es" lang="es" data-lang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap footer-note">
+    <p>No trackers. No analytics. The only JavaScript remembers your language.</p>
+    <p>LabVIEW and NI-DAQmx are trademarks of National Instruments Corporation. ANLACO is not affiliated with or endorsed by National Instruments.</p>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+</body>
+</html>
