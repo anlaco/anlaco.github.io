@@ -542,6 +542,14 @@ blockquote {
   font-size: .94rem;
 }
 
+/* ── Roadmap ────────────────────────────────────────────────────── */
+.roadmap { margin-top: 3.2rem; padding-top: 2.4rem; border-top: 1px solid var(--line); }
+.roadmap h3 { font-size: 1.22rem; color: var(--ink); margin-bottom: .8rem; }
+.roadmap-list { list-style: none; margin: 1.6rem 0; display: grid; gap: .9rem; }
+.roadmap-list li { color: var(--ink-2); font-size: .94rem; padding-left: 1.1rem; border-left: 2px solid var(--line); }
+.roadmap-list li strong { color: var(--ink); font-weight: 600; }
+.roadmap-list .chip { margin-right: .35rem; vertical-align: .1em; }
+
 /* ── Contact ────────────────────────────────────────────────────── */
 .band-end { border-bottom: none; }
 .fineprint { margin-top: 1.8rem; font-size: .86rem; color: var(--ink-3); font-style: italic; }
