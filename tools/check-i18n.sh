@@ -29,6 +29,8 @@ pair() {  # $1 = Spanish page, $2 = English page
 
 pair es/index.html         en/index.html
 pair es/primer-ovi.html    en/first-ovi.html
+pair es/aviso-legal.html   en/legal-notice.html
+pair es/privacidad.html    en/privacy.html
 
 [ $fail -eq 0 ] && echo "OK: the Spanish and English pages agree on ids, versions, links and status."
 exit $fail
