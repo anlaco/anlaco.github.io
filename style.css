@@ -748,3 +748,11 @@ blockquote {
 .step .shot img { width: auto; max-width: 100%; }
 .cards-kicker { margin-top: 3.2rem; }
 .intro + .intro { margin-top: -1.4rem; }
+
+/* ── Legal pages (aviso legal, privacidad) ──────────────────────── */
+.legal h3 { margin: 2.4rem 0 .7rem; }
+.legal p { color: var(--ink-2); margin-bottom: .9rem; max-width: 42em; }
+.legal .intro { margin-bottom: 1rem; }
+.legal .facts { margin: 0 0 1rem; max-width: 42em; }
+.legal .facts li { font-size: .95rem; }
+.legal .fineprint { margin-top: 2.6rem; }

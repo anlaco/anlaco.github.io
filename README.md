@@ -43,6 +43,8 @@ written in the HTML is the fallback; update it in both languages when you can.
 | `index.html` | Language chooser: redirects to `/es/` or `/en/`. |
 | `es/index.html`, `en/index.html` | The landing page, one per language. |
 | `es/primer-ovi.html`, `en/first-ovi.html` | Your first OVI: a Celsius to Fahrenheit converter in Solder. |
+| `es/aviso-legal.html`, `en/legal-notice.html` | Legal notice. No personal data on purpose: the site is informational and does not sell anything. Revisit if that changes. |
+| `es/privacidad.html`, `en/privacy.html` | Privacy policy. Update it if the site ever adds a form, analytics, embeds or any new third-party request. |
 | `quickstart.html` | Old address of the Anvil quick start; forwards to "Your first OVI" in your language. |
 | `img/primer-ovi/` | Screenshots of that guide, taken while walking it in Solder 0.15.3. |
 | `site.js` | Download button and remembered language. Optional. |
