@@ -75,8 +75,10 @@ There is nothing to compile and nothing to install.
   at the top of `style.css`; change them there and the whole site follows.
 - **Mark.** A step waveform crossing a rounded frame: a measured signal, and a
   state machine, which is what a test device mostly is.
-- **Typography.** System stacks only, so pages render instantly and no request
-  ever leaves the visitor's machine.
+- **Typography.** IBM Plex Sans for text and the wordmark (Bold, uppercase,
+  .18em tracking) and IBM Plex Mono for code and version numbers. The fonts
+  are self-hosted in `fonts/` (latin subset, SIL OFL 1.1), so no request goes
+  to a third party; system stacks remain as fallback while they load.
 - **Solder and LabVIEW.** Solder is presented as working *like* LabVIEW, for
   people who already know it — not as a copy of it. LabVIEW and NI-DAQmx are
   NI's trademarks, and every page's footer says we are not affiliated.
